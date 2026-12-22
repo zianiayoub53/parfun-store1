@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIPIRO — Haute Parfumerie</title>
+  <style>
+    :root {
+      --bg: #0c0b0a;
+      --surface: #161412;
+      --surface-2: #221e1a;
+      --text: #f6f2ea;
+      --muted: #b7ad9c;
+      --accent: #cfa65a;
+      --accent-2: #e7c886;
+      --border: rgba(207, 166, 90, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Header matching sketch */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(12, 11, 10, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text);
+    }
+    .brand img {
+      height: 44px; width: 44px; object-fit: cover;
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+    .brand-name { font-size: 18px; font-weight: 800; letter-spacing: 1px; color: var(--accent-2); }
+    .brand-sub { font-size: 10px; color: var(--muted); letter-spacing: 1.5px; }
+
+    .header-actions {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .currency-stack {
+      display: flex; flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+    }
+    .currency-stack button {
+      background: var(--surface-2); color: var(--muted);
+      border: none; padding: 2px 8px; font-size: 11px; font-weight: 700;
+      cursor: pointer; line-height: 1.4;
+    }
+    .currency-stack button.active {
+      background: var(--accent); color: #14110c;
+    }
+    .icon-btn {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      width: 38px; height: 38px; display: inline-flex;
+      align-items: center; justify-content: center;
+      cursor: pointer; font-size: 17px; position: relative;
+    }
+    .icon-btn:hover { border-color: var(--accent-2); color: var(--accent-2); }
+    .cart-badge {
+      position: absolute; top: -5px; inset-inline-end: -5px;
+      background: var(--accent); color: #14110c;
+      font-size: 10px; font-weight: 800;
+      min-width: 17px; height: 17px; border-radius: 99px;
+      display: flex; align-items: center; justify-content: center; padding: 0 4px;
+    }
+
+    /* Side Drawer (Menu ☰) */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      display: none; z-index: 60;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; inset-inline-end: 0;
+      width: min(300px, 85vw); height: 100%;
+      background: var(--surface);
+      border-inline-start: 1px solid var(--border);
+      padding: 20px; display: flex; flex-direction: column; gap: 14px;
+      z-index: 61;
+    }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .drawer button.menu-item, .drawer a.menu-item {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; text-align: start; font-size: 14px;
+      text-decoration: none; cursor: pointer; width: 100%;
+    }
+    .drawer button.menu-item:hover, .drawer a.menu-item:hover {
+      border-color: var(--accent); color: var(--accent-2);
+    }
+
+    /* Slider Section matching sketch */
+    .slider-wrap {
+      max-width: 1120px; margin: 22px auto 0; padding: 0 16px;
+    }
+    .slider-box {
+      position: relative; width: 100%;
+      height: clamp(220px, 44vw, 460px);
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border);
+      background: #12100e;
+    }
+    .slide {
+      position: absolute; inset: 0; opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+    .slide.active { opacity: 1; z-index: 1; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slider-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      z-index: 5; background: rgba(12,11,10,0.68);
+      color: var(--accent-2); border: 1px solid var(--border);
+      width: 38px; height: 38px; border-radius: 50%;
+      cursor: pointer; font-size: 18px;
+    }
+    .slider-arrow.prev { inset-inline-start: 12px; }
+    .slider-arrow.next { inset-inline-end: 12px; }
+    .slider-dots {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      z-index: 5; display: flex; gap: 8px;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255,255,255,0.4); border: none; cursor: pointer;
+    }
+    .dot.active { background: var(--accent-2); width: 24px; border-radius: 99px; }
+
+    /* Slogan Bar below slider */
+    .slogan-bar {
+      text-align: center;
+      max-width: 820px; margin: 22px auto 10px; padding: 0 16px;
+    }
+    .slogan-bar p {
+      font-size: clamp(16px, 2.4vw, 22px);
+      color: var(--accent-2); font-weight: 600;
+    }
+
+    /* Best Products Section (3-column grid matching sketch) */
+    .section { max-width: 1120px; margin: 0 auto; padding: 28px 16px 56px; }
+    .section-title {
+      text-align: center; font-size: clamp(22px, 3vw, 28px);
+      color: var(--text); margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+    }
+    .section-title::before, .section-title::after {
+      content: ""; height: 1px; width: 42px; background: var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .card h3 { font-size: 16px; }
+    .price { color: var(--accent-2); font-weight: 700; white-space: nowrap; }
+    .notes { color: var(--muted); font-size: 12.5px; }
+    .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+    button.btn {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 12px; font-size: 13px; cursor: pointer; flex: 1;
+    }
+    button.btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #14110c; font-weight: 700; border: none;
+      border-radius: 9px; padding: 8px 12px; font-size: 13px; cursor: pointer; flex: 1;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 70;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 560px; width: 100%;
+      max-height: 88vh; overflow: auto; padding: 20px;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center; padding: 24px 16px;
+      color: var(--muted); font-size: 13px;
+    }
+    .socials { display: flex; gap: 14px; justify-content: center; margin-bottom: 8px; flex-wrap: wrap; }
+    .socials a { color: var(--accent-2); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a class="brand" href="#">
+      <img src="logo.jpg" alt="LIPIRO Logo" />
+      <div>
+        <div class="brand-name">LIPIRO</div>
+        <div class="brand-sub">HAUTE PARFUMERIE</div>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <div class="currency-stack" aria-label="Currency">
+        <button id="curMAD" class="active" onclick="setCurrency('MAD')">MAD</button>
+        <button id="curEUR" onclick="setCurrency('EUR')">EUR</button>
+      </div>
+      <button class="icon-btn" title="حسابي" onclick="openModal('accountModal')">👤</button>
+      <button class="icon-btn" title="السلة" onclick="openCart()">
+        🛒<span class="cart-badge" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn" title="القائمة" onclick="toggleDrawer(true)">☰</button>
+    </div>
+  </header>
+
+  <!-- Side Menu Drawer (☰) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer" style="display:none;">
+    <div class="drawer-head">
+      <strong id="menuTitle">القائمة</strong>
+      <button class="icon-btn" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <button class="menu-item" id="langToggleBtn" onclick="toggleLang()">🌐 تبديل اللغة (AR / FR)</button>
+    <a class="menu-item" href="#about" id="menuAbout" onclick="toggleDrawer(false)">ℹ️ معلومات عنا</a>
+    <a class="menu-item" href="#products" id="menuProducts" onclick="toggleDrawer(false)">✨ أحسن منتوجات</a>
+    <button class="menu-item" id="menuPages" onclick="toggleDrawer(false); openModal('pagesModal')">⚙️ إعدادات الصفحات</button>
+    <a class="menu-item" id="menuWa" target="_blank" rel="noopener">💬 تواصل عبر واتساب</a>
+  </aside>
+
+  <!-- Slider Section -->
+  <section class="slider-wrap">
+    <div class="slider-box" id="sliderBox">
+      <div class="slide active">
+        <img src="slide1.jpg" alt="LIPIRO Wedding Slide 1" />
+      </div>
+      <div class="slide">
+        <img src="slide2.jpg" alt="LIPIRO Collection Slide 2" />
+      </div>
+      <button class="slider-arrow prev" onclick="moveSlide(-1)">‹</button>
+      <button class="slider-arrow next" onclick="moveSlide(1)">›</button>
+      <div class="slider-dots">
+        <button class="dot active" onclick="goSlide(0)"></button>
+        <button class="dot" onclick="goSlide(1)"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phrase below slider -->
+  <div class="slogan-bar">
+    <p id="sloganText">عطر يُخلّد لحظاتك الكبرى • ثبات عالٍ وتوصيل لجميع مدن المغرب</p>
+  </div>
+
+  <!-- Best Products -->
+  <section class="section" id="products">
+    <h2 class="section-title" id="productsTitle">أحسن منتوجات</h2>
+    <div class="grid" id="productsGrid"></div>
+  </section>
+
+  <footer id="about">
+    <div class="socials">
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div>© <span id="year"></span> LIPIRO — Haute Parfumerie</div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="cartTitle">سلة التسوق</h3>
+        <button class="icon-btn" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong id="cartTotal" style="color:var(--accent-2);font-size:18px;"></strong>
+        <a id="cartWaBtn" target="_blank" rel="noopener"><button class="btn-primary" type="button">تأكيد الطلب عبر واتساب</button></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Landing Modal -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="pmTitle"></h3>
+        <button class="icon-btn" onclick="closeModal('productModal')">✕</button>
+      </div>
+      <img id="pmImg" src="" alt="" style="width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin-bottom:12px;" />
+      <p id="pmNotes" style="color:var(--muted);margin-bottom:8px;"></p>
+      <p id="pmDesc" style="margin-bottom:14px;"></p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong id="pmPrice" style="color:var(--accent-2);font-size:20px;"></strong>
+        <button class="btn-primary" type="button" id="pmAddBtn">أضف للسلة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Modal -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>حسابي</h3>
+        <button class="icon-btn" onclick="closeModal('accountModal')">✕</button>
+      </div>
+      <p style="color:var(--muted);font-size:14px;">الطلب يتم بسرعة عبر واتساب مع الدفع عند الاستلام. يمكنك أيضاً متابعة طلباتك مباشرة من رسائل واتساب.</p>
+    </div>
+  </div>
+
+  <!-- Pages Settings Modal -->
+  <div class="modal-backdrop" id="pagesModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>إعدادات الصفحات</h3>
+        <button class="icon-btn" onclick="closeModal('pagesModal')">✕</button>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:10px;">لتغيير رقم واتساب أو الأثمنة، عدّل متغير <code>WHATSAPP</code> و<code>PRODUCTS</code> في ملف <code>index.html</code> على GitHub.</p>
+      <button class="btn-primary" onclick="closeModal('pagesModal')">تم</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP = "212600000000"; // ضع رقمك هنا بدون +
+    const EUR_RATE = 0.092;
+
+    const PRODUCTS = [
+      {
+        id: "oud-imperial",
+        nameAr: "عود إمبريال",
+        nameFr: "OUD IMPÉRIAL",
+        priceMad: 690,
+        img: "oud-imperial.jpg",
+        notesAr: "عود معتّق • بخور • أخشاب داكنة",
+        notesFr: "Oud vieilli • Encens • Bois sombres",
+        descAr: "ثبات طويل وفوحان عميق للمناسبات الكبرى.",
+        descFr: "Longue tenue et sillage profond."
+      },
+      {
+        id: "ambre-royal",
+        nameAr: "عنبر رويال",
+        nameFr: "AMBRE ROYAL",
+        priceMad: 620,
+        img: "ambre-royal.jpg",
+        notesAr: "عنبر دافئ • فانيليا • توابل ناعمة",
+        notesFr: "Ambre chaud • Vanille • Épices",
+        descAr: "دفء عنبري متوازن يجمع بين الفخامة والنعومة.",
+        descFr: "Chaleur ambrée équilibrée et raffinée."
+      },
+      {
+        id: "musc-de-nuit",
+        nameAr: "مسك الليل",
+        nameFr: "MUSC DE NUIT",
+        priceMad: 590,
+        img: "musc-de-nuit.jpg",
+        notesAr: "مسك أبيض • سوسن • لمسة ليلية",
+        notesFr: "Musc blanc • Iris • Accord nocturne",
+        descAr: "توقيع ليلي غامض وأنيق يرافقك لساعات.",
+        descFr: "Signature nocturne élégante et durable."
+      },
+      {
+        id: "neroli-datlas",
+        nameAr: "نيرولي الأطلس",
+        nameFr: "NÉROLI D'ATLAS",
+        priceMad: 560,
+        img: "neroli-datlas.jpg",
+        notesAr: "زهر البرتقال • برغموت • أرز خفيف",
+        notesFr: "Fleur d'oranger • Bergamote • Cèdre",
+        descAr: "انتعاش مغربي راقٍ مستوحى من بساتين الأطلس.",
+        descFr: "Fraîcheur raffinée inspirée de l'Atlas."
+      }
+    ];
+
+    let lang = "ar";
+    let currency = "MAD";
+    let cart = JSON.parse(localStorage.getItem("lipiro_cart") || "[]");
+    let slideIdx = 0;
+
+    function fmt(mad) {
+      return currency === "MAD" ? `${mad} MAD` : `${Math.round(mad * EUR_RATE)} €`;
+    }
+    function waUrl(text) {
+      return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+    }
+    function toggleDrawer(open) {
+      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+      document.getElementById("drawer").style.display = open ? "flex" : "none";
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function setCurrency(cur) {
+      currency = cur;
+      document.getElementById("curMAD").classList.toggle("active", cur === "MAD");
+      document.getElementById("curEUR").classList.toggle("active", cur === "EUR");
+      renderProducts();
+    }
+    function toggleLang() {
+      lang = lang === "ar" ? "fr" : "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      renderText();
+      renderProducts();
+      toggleDrawer(false);
+    }
+
+    function goSlide(i) {
+      const slides = document.querySelectorAll(".slide");
+      const dots = document.querySelectorAll(".dot");
+      slideIdx = (i + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === slideIdx));
+      dots.forEach((d, idx) => d.classList.toggle("active", idx === slideIdx));
+    }
+    function moveSlide(step) { goSlide(slideIdx + step); }
+    setInterval(() => moveSlide(1), 5000);
+
+    function renderText() {
+      const isAr = lang === "ar";
+      document.getElementById("sloganText").textContent = isAr
+        ? "عطر يُخلّد لحظاتك الكبرى • ثبات عالٍ وتوصيل لجميع مدن المغرب"
+        : "Un parfum pour vos grands instants • Haute tenue & livraison au Maroc";
+      document.getElementById("productsTitle").textContent = isAr ? "أحسن منتوجات" : "Nos Meilleurs Parfums";
+      document.getElementById("menuTitle").textContent = isAr ? "القائمة" : "Menu";
+      document.getElementById("menuAbout").textContent = isAr ? "ℹ️ معلومات عنا" : "ℹ️ À propos";
+      document.getElementById("menuProducts").textContent = isAr ? "✨ أحسن منتوجات" : "✨ Meilleurs produits";
+      document.getElementById("menuPages").textContent = isAr ? "⚙️ إعدادات الصفحات" : "⚙️ Paramètres des pages";
+      document.getElementById("menuWa").textContent = isAr ? "💬 تواصل عبر واتساب" : "💬 WhatsApp";
+      document.getElementById("menuWa").href = waUrl(isAr ? "السلام عليكم، أريد الاستفسار عن عطور LIPIRO" : "Bonjour LIPIRO");
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("cartCount").textContent = cart.length;
+    }
+
+    function renderProducts() {
+      const isAr = lang === "ar";
+      document.getElementById("productsGrid").innerHTML = PRODUCTS.map((p, i) => `
+        <article class="card">
+          <img src="${p.img}" alt="${isAr ? p.nameAr : p.nameFr}" />
+          <div class="card-body">
+            <div class="card-row">
+              <h3>${isAr ? p.nameAr : p.nameFr}</h3>
+              <span class="price">${fmt(p.priceMad)}</span>
+            </div>
+            <p class="notes">${isAr ? p.notesAr : p.notesFr}</p>
+            <div class="card-actions">
+              <button class="btn" onclick="openProduct(${i})">${isAr ? "التفاصيل" : "Détails"}</button>
+              <button class="btn-primary" onclick="addToCart(${i})">${isAr ? "أضف للسلة" : "Ajouter"}</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openProduct(i) {
+      const p = PRODUCTS[i];
+      const isAr = lang === "ar";
+      document.getElementById("pmTitle").textContent = isAr ? p.nameAr : p.nameFr;
+      document.getElementById("pmImg").src = p.img;
+      document.getElementById("pmNotes").textContent = isAr ? p.notesAr : p.notesFr;
+      document.getElementById("pmDesc").textContent = isAr ? p.descAr : p.descFr;
+      document.getElementById("pmPrice").textContent = fmt(p.priceMad);
+      document.getElementById("pmAddBtn").onclick = () => { addToCart(i); closeModal("productModal"); };
+      openModal("productModal");
+    }
+
+    function addToCart(i) {
+      cart.push(PRODUCTS[i]);
+      localStorage.setItem("lipiro_cart", JSON.stringify(cart));
+      document.getElementById("cartCount").textContent = cart.length;
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      localStorage.setItem("lipiro_cart", JSON.stringify(cart));
+      openCart();
+      document.getElementById("cartCount").textContent = cart.length;
+    }
+
+    function openCart() {
+      const isAr = lang === "ar";
+      const totalMad = cart.reduce((s, p) => s + p.priceMad, 0);
+      document.getElementById("cartItems").innerHTML = cart.length
+        ? cart.map((p, idx) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+              <span>${isAr ? p.nameAr : p.nameFr} — ${fmt(p.priceMad)}</span>
+              <button class="btn" style="flex:0;padding:4px 10px;" onclick="removeFromCart(${idx})">✕</button>
+            </div>
+          `).join("")
+        : `<p style="color:var(--muted);">${isAr ? "السلة فارغة حالياً." : "Votre panier est vide."}</p>`;
+      document.getElementById("cartTotal").textContent = cart.length ? `${isAr ? "المجموع" : "Total"}: ${fmt(totalMad)}` : "";
+      const msg = cart.map(p => `- ${isAr ? p.nameAr : p.nameFr} (${fmt(p.priceMad)})`).join("\n");
+      document.getElementById("cartWaBtn").href = waUrl((isAr ? "طلب جديد من LIPIRO:\n" : "Nouvelle commande LIPIRO:\n") + msg);
+      openModal("cartModal");
+    }
+
+    renderText();
+    renderProducts();
+  </script>
+</body>
+</html>
