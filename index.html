@@ -482,7 +482,8 @@
 
     function renderText() {
       const isAr = lang === "ar";
-      const waDirect = `https://wa.me/${WHATSAPP}`;
+      const waMsg = encodeURIComponent(isAr ? "السلام عليكم، أريد الاستفسار عن عطور LIPIRO" : "Bonjour, j'ai une question sur LIPIRO");
+const waDirect = `https://wa.me/${WHATSAPP}?text=${waMsg}`;
       document.getElementById("heroQuote").textContent = isAr ? "عطر يُخلّد لحظاتك الكبرى" : "L'empreinte de vos grands instants";
       document.getElementById("buyNowHero").textContent = isAr ? "اشتري الآن ↓" : "Acheter maintenant ↓";
       document.getElementById("productsTitle").textContent = isAr ? "أحسن منتوجات" : "Nos Meilleurs Parfums";
