@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap">
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIPIRO — Haute Parfumerie</title>
+<meta name="description" content="LIPIRO عطور فاخرة، توصيل لجميع المدن المغربية والدفع عند الاستلام.">
+<link rel="icon" href="logo.jpg">
+<style>
+:root{--bg:#16090d;--surface:#231017;--surface-2:#321822;--text:#f6f2ea;--muted:#cdb3ae;--accent:#cfa65a;--accent-2:#e7c886;--border:rgba(207,166,90,.28);--gold:linear-gradient(135deg,var(--accent),var(--accent-2))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;padding-bottom:72px;min-width:320px;overflow-x:hidden}
+body.lock{overflow:hidden}
+button,input{font-family:inherit}
+button{touch-action:manipulation;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{position:sticky;top:0;z-index:40;background:rgba(22,9,13,.95);border-bottom:1px solid var(--border);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text)}
+.brand img{width:40px;height:40px;object-fit:contain;border-radius:10px;border:1px solid var(--border);background:var(--surface-2)}
+.brand b{display:block;letter-spacing:1px;color:var(--accent-2);line-height:1.1}
+.brand small{display:block;font-size:8px;color:var(--muted);letter-spacing:1px}
+.actions{display:flex;gap:5px;align-items:center}
+.cur{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.cur button{background:var(--surface-2);color:var(--muted);border:0;padding:2px 7px;font-size:10px;font-weight:700}
+.cur button.active{background:var(--accent);color:#14110c}
+.icon-btn{background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:10px;width:36px;height:36px;position:relative;flex:none}
+#cartCount{position:absolute;top:-5px;inset-inline-end:-5px;background:var(--accent);color:#14110c;font-size:10px;font-weight:800;min-width:17px;border-radius:99px}
+.slider{max-width:1092px;margin:14px auto 0;position:relative;aspect-ratio:16/7;min-height:240px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .55s}
+.slide.active{opacity:1}
+.slide picture,.slide img{width:100%;height:100%;display:block;object-fit:cover}
+.hero{position:absolute;inset-inline:0;bottom:0;z-index:4;background:linear-gradient(to top,rgba(22,9,13,.92),transparent);padding:48px 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hero p{color:var(--accent-2);font-weight:700;font-size:clamp(16px,2.3vw,24px)}
+.buy{background:var(--gold);color:#14110c;font-weight:800;text-decoration:none;padding:8px 18px;border-radius:99px;font-size:13px}
+.arrow{position:absolute;top:40%;z-index:5;width:32px;height:32px;border-radius:50%;background:rgba(22,9,13,.62);color:var(--accent-2);border:1px solid var(--border)}
+.section{max-width:1120px;margin:0 auto;padding:24px 10px}
+.section h2{text-align:center;margin-bottom:18px;font-size:clamp(20px,3vw,28px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.card>img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#1c0c11}
+.card-body{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:14px}
+.price{color:var(--accent-2);font-weight:700}
+.notes{color:var(--muted);font-size:12px}
+.btn,.btn-primary{border-radius:9px;min-height:42px;padding:8px 14px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+.btn-primary{background:var(--gold);color:#14110c;font-weight:700;border:0}
+.card .btn-primary{margin-top:auto}
+.perks{max-width:1120px;margin:0 auto 30px;padding:0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.perks div{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;color:var(--muted);font-size:13px}
+.perks strong{display:block;color:var(--accent-2)}
+footer{border-top:1px solid var(--border);text-align:center;padding:26px 14px;color:var(--muted);font-size:13px}
+.socials{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.socials a{padding:7px 13px;border-radius:99px;border:1px solid var(--border);color:var(--accent-2);text-decoration:none}
+.wa{position:fixed;bottom:14px;inset-inline-end:14px;z-index:55;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#1da851;color:#fff;text-decoration:none;font-size:24px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:10px;z-index:70}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:14px;width:100%;max-width:520px;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:14px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#drawer{justify-content:flex-end;align-items:stretch;padding:0}
+#drawer .modal{max-width:290px;max-height:none;border-radius:0;display:flex;flex-direction:column;gap:10px}
+#drawer a{text-decoration:none;text-align:start}
+#pmImg{width:100%;height:300px;object-fit:contain;background:#1c0c11;border-radius:12px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px}
+.thumbs button{flex:none;width:64px;height:64px;padding:3px;background:var(--surface-2);border:1px solid var(--border);border-radius:9px}
+.thumbs button.active{border:2px solid var(--accent-2)}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+#pmCount{text-align:center;color:var(--muted);font-size:12px}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0;font-size:14px}
+.specs dt{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+.qty{display:flex;align-items:center;gap:8px}
+.wide{width:100%;margin-top:8px}
+form{display:grid;gap:8px;margin-top:10px}
+input{width:100%;min-height:44px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:16px}
+.status{color:#9df0bc;margin-top:8px;font-size:14px}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:90;background:#14532d;color:#fff;padding:10px 18px;border-radius:12px;width:max-content;max-width:92vw;text-align:center;display:none}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+@media(max-width:760px){.slider{margin:12px 10px 0;aspect-ratio:16/9}.perks{grid-template-columns:1fr}}
+@media(max-width:480px){.slider{aspect-ratio:3/4;max-height:540px}.brand small{display:none}}
+@media(max-width:340px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+header{padding:10px 16px;min-height:64px;backdrop-filter:blur(12px);gap:10px}
+.brand{gap:10px}.brand img{width:42px;height:42px}.brand b{font-size:17px;font-weight:800}.brand small{display:block;font-size:9px;letter-spacing:1.3px}
+.slider{width:calc(100% - 28px);max-width:1092px;margin:16px auto 0;min-height:260px;border-radius:18px;background:#1c0c11}
+.hero{padding:clamp(28px,5vw,52px) clamp(14px,3vw,28px) 18px;background:linear-gradient(to top,rgba(22,9,13,.92) 0%,rgba(22,9,13,.55) 65%,transparent 100%);gap:12px}
+.hero p{font-size:clamp(14px,2.3vw,24px);text-shadow:0 2px 10px rgba(0,0,0,.8);max-width:70%;line-height:1.45}
+.arrow{top:42%;transform:translateY(-50%);font-size:17px}
+.dots{position:absolute;top:12px;inset-inline-end:14px;z-index:5;display:flex;gap:6px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;background:rgba(255,255,255,.45)}.dots button.active{width:20px;background:var(--accent-2)}
+.section{padding:24px 14px 28px}.section h2{display:flex;justify-content:center;align-items:center;gap:12px}
+.section h2::before,.section h2::after{content:"";height:1px;width:38px;background:var(--border)}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{border-radius:16px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:var(--accent-2)}
+.card-body{padding:12px;gap:7px}.card h3{font-size:15px}
+.perks{margin:8px auto 32px;padding:0 14px;gap:12px}.perks strong{font-size:14px}
+footer{padding:28px 16px 36px}.socials{margin:0 0 12px;gap:10px}
+.socials a{background:var(--surface);font-weight:600;animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 10px rgba(37,211,102,0)}}
+.wa{width:52px;height:52px;bottom:16px;inset-inline-end:16px;animation:pulse 2.4s infinite}.wa svg{width:25px;height:25px;fill:currentColor}
+.stage{position:relative}#pmImg{height:min(360px,48dvh);display:block}
+.stage .arrow{top:50%}[hidden]{display:none!important}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){header{padding:9px 12px}.brand img{width:38px;height:38px}.brand b{font-size:15px}.brand small{font-size:8px}.slider{width:calc(100% - 20px);margin-top:12px;min-height:230px;border-radius:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:480px){.brand img{width:34px;height:34px}.brand b{font-size:14px}.brand small{font-size:7px;letter-spacing:.8px}.slider{min-height:340px}.slide img{object-position:center 20%}.hero{flex-direction:column;align-items:flex-start;gap:8px;padding:42px 13px 12px}.hero p{max-width:100%;font-size:16px}.arrow{top:40%}.grid{gap:9px}.card h3{font-size:13px}.section h2{font-size:20px}}
+@media(max-width:350px){.brand small{display:none}.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--surface),#1a0b10);border-radius:22px}
+.shot{position:relative;padding:10px;background:radial-gradient(circle at 50% 40%,#6b3142 0%,#2a121a 55%,#1c0c11 100%)}
+.shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(0,0,0,.55));transition:transform .35s}
+.card:hover .shot img{transform:scale(1.04)}
+.ml{position:absolute;top:10px;inset-inline-start:10px;font-size:11px;font-weight:700;color:var(--accent-2);border:1px solid var(--border);background:rgba(22,9,13,.8);border-radius:99px;padding:2px 9px}
+.card-body{text-align:center;align-items:center}
+.card h3,#pmTitle{font-family:Amiri,"Times New Roman",serif;font-size:21px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.chips span{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:99px;padding:1px 8px}
+.card .price{font-size:22px;margin-top:auto}.card .btn-primary{width:100%;margin-top:0;border-radius:99px}
+.more{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+#productModal .modal{border-radius:22px}#pmTitle{font-size:28px;color:var(--accent-2)}
+.stage{border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#6b3142,#1c0c11 75%)}
+#pmImg{background:none}
+.details .chips{justify-content:flex-start}#pmDesc{font-size:16px;margin-top:8px}
+#pmPrice{font-size:26px;white-space:nowrap}#pmAdd{flex:1;border-radius:99px;min-height:48px;font-size:15px}
+.trust{text-align:center;font-size:12px;color:var(--muted)}
+@media(min-width:760px){#productModal .modal{max-width:860px;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}#productModal .head{grid-column:1/-1}#pmImg{height:min(460px,62dvh)}}
+@media(max-width:480px){.card h3{font-size:17px}.card .price{font-size:19px}.shot{padding:6px}.chips span{font-size:10px}}
+select{width:100%;min-height:44px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:16px;font-family:inherit}
+.ship{max-width:640px;margin:0 auto 16px;text-align:center;font-size:13px;color:var(--accent-2);border:1px solid var(--border);border-radius:12px;padding:9px 12px}
+footer details{max-width:640px;margin:0 auto 10px;text-align:start;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+footer summary{cursor:pointer;color:var(--accent-2);font-weight:700}
+footer ul{padding-inline-start:18px;margin-top:8px}
+</style>
+<style id="luxe">
+/* ===== طبقة الإخراج: يمكن حذف هذا الوسم لإرجاع الشكل القديم ===== */
+:root{--ease:cubic-bezier(.2,.7,.1,1);--serif:Amiri,"Times New Roman",serif}
+html[lang=fr]{--serif:"Bodoni Moda",Didot,"Times New Roman",serif}
+body{background:radial-gradient(120% 60% at 50% 0,#2a0f18 0,var(--bg) 60%) no-repeat var(--bg)}
+
+/* Hero */
+.slider{aspect-ratio:auto;height:clamp(440px,calc(100svh - 150px),640px);max-width:1180px;border-color:rgba(207,166,90,.16);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.slide{transition:opacity 1.2s var(--ease)}
+.slide img{transform:scale(1.07);transition:transform 6s var(--ease)}
+.slide.active img{transform:scale(1)}
+.slider::before,.slider::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2}
+.slider::before{background:radial-gradient(90% 75% at 50% 35%,transparent 45%,rgba(12,3,6,.7) 100%)}
+.slider::after{z-index:3;background:radial-gradient(38% 55% at 50% 0,rgba(255,222,160,.2),transparent 70%);mix-blend-mode:screen;animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
+.hero{flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:18px;padding:120px 20px 34px;background:linear-gradient(to top,rgba(18,6,10,.97) 8%,rgba(18,6,10,.72) 48%,transparent)}
+.hero p{font-family:var(--serif);font-size:clamp(34px,6vw,70px);line-height:1.22;font-weight:700;color:var(--text);max-width:15em;text-wrap:balance}
+html[lang=fr] .hero p{letter-spacing:-.01em;line-height:1.08}
+.hero .buy{font-size:16px;padding:14px 36px;min-height:50px;box-shadow:0 12px 34px -12px rgba(231,200,134,.65);transition:transform .35s var(--ease),box-shadow .35s}
+.hero .buy:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(231,200,134,.8)}
+.hero .buy:active{transform:scale(.97)}
+.slider .slide.active{animation:fadeIn 1.4s var(--ease) both}
+.hero p{animation:rise 1.1s .35s var(--ease) both}
+.hero .buy{animation:rise 1s .65s var(--ease) backwards}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+
+/* مساحات وعناوين */
+.section{padding-top:64px;padding-bottom:48px}
+.section h2,.story h2{font-family:var(--serif);font-size:clamp(28px,4vw,42px);line-height:1.3}
+.section h2{margin-bottom:22px}
+.ship{border-color:rgba(207,166,90,.16);margin-bottom:34px}
+.perks{margin-top:24px;margin-bottom:64px}
+.perks div{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:20px 12px}
+html[lang=fr] .card h3,html[lang=fr] #pmTitle{font-family:var(--serif)}
+
+/* البطاقات */
+.card{position:relative;border-color:rgba(207,166,90,.15);box-shadow:0 24px 40px -30px #000;transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,30%),rgba(255,224,170,.13),transparent 65%)}
+.shot img{transition:transform .7s var(--ease)}
+.card .btn-primary,#pmAdd,form .btn-primary{position:relative;transition:transform .2s var(--ease),filter .2s,background .3s}
+.card .btn-primary:active,#pmAdd:active,form .btn-primary:active{transform:scale(.96)}
+.card .btn-primary.done{background:#e9f7ee;color:#14532d}
+.card .btn-primary.done::before{content:"✓ ";font-weight:900}
+.btn,.icon-btn,.thumbs button,.socials a,.cur button{transition:background .25s,border-color .25s,color .25s,transform .2s}
+.btn:active,.icon-btn:active,.thumbs button:active{transform:scale(.94)}
+@media(hover:hover){
+ .card:hover{transform:translateY(-8px);border-color:rgba(231,200,134,.55);box-shadow:0 36px 50px -30px #000}
+ .card:hover::after{opacity:1}
+ .card:hover .shot img{transform:scale(1.06) translateY(-4px)}
+ .btn-primary:hover{filter:brightness(1.08)}
+ .btn:hover,.icon-btn:hover{border-color:var(--accent-2)}
+}
+#cartCount.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.7)}}
+
+/* النوافذ والفورم */
+.overlay.open{animation:fadeIn .25s both}
+.overlay.open .modal{animation:rise .45s var(--ease) backwards}
+.thumbs button.active{box-shadow:0 0 0 3px rgba(231,200,134,.18)}
+#pmQty{min-width:2ch;text-align:center;font-size:18px}
+.meter{margin:6px 0 10px;font-size:12px;color:var(--muted);text-align:center}
+.meter i{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:6px}
+.meter b{height:3px;border-radius:9px;background:rgba(255,255,255,.12);transition:background .35s}
+.meter b.on{background:var(--accent-2)}
+.meter.full{color:#9df0bc}
+input,select{transition:border-color .25s,box-shadow .25s}
+input:focus,select:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(231,200,134,.16)}
+input:user-invalid,select:user-invalid{border-color:#ff9b9b}
+#toast{pointer-events:none;box-shadow:0 14px 30px -12px #000;animation:toast .4s var(--ease) both}
+@keyframes toast{from{opacity:0;transform:translate(-50%,14px)}}
+
+/* قصة المكوّنات */
+.story{--glow:#8a5a2c;max-width:1120px;margin:0 auto;padding:72px 18px 40px}
+.story[data-stage="1"]{--glow:#8a3650}
+.story[data-stage="2"]{--glow:#5a2f22}
+.story h2{text-align:center}
+.story-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:22px 0 30px}
+.story-tabs button{background:none;border:0;border-bottom:1px solid transparent;color:var(--muted);min-height:44px;font-family:var(--serif);font-size:18px}
+.story-tabs button[aria-pressed=true]{color:var(--accent-2);border-bottom-color:var(--accent-2)}
+.story-body{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.story-visual{position:sticky;top:96px;height:min(560px,calc(100svh - 130px));align-self:start;border-radius:999px 999px 18px 18px;overflow:hidden;background:#1c0c11;display:grid;place-items:center}
+.story-visual::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,var(--glow),transparent 68%);transition:background .6s}
+.story-visual img{position:relative;width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(0,0,0,.6));transform:translateY(calc((var(--p,.5) - .5) * -26px))}
+.ch{min-height:62vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(207,166,90,.16);transition:opacity .5s,transform .7s var(--ease)}
+.ch:first-child{border:0}
+.ch span{color:var(--muted);font-size:14px}
+.ch strong{display:block;font-family:var(--serif);font-size:clamp(36px,6vw,68px);line-height:1.25;color:var(--accent-2);margin-top:6px}
+.fx .ch:not(.on){opacity:.3;transform:translateY(14px)}
+.story-cta{display:flex;justify-content:center;margin-top:28px}
+.story-cta button{border-radius:99px;padding:12px 34px;min-height:50px;font-size:15px}
+
+@media(max-width:760px){
+ .slider{height:clamp(420px,calc(100svh - 130px),600px);aspect-ratio:auto;max-height:none}
+ .hero{padding:90px 16px 24px;align-items:center}
+ .hero p{font-size:clamp(32px,9.5vw,46px);max-width:100%}
+ .section{padding-top:44px}
+ .story{padding-top:40px}
+ .story-body{display:block}
+ .story-visual{top:72px;height:34svh;min-height:210px;border-radius:18px;z-index:2;box-shadow:0 18px 24px -6px var(--bg)}
+ .ch{min-height:40svh;text-align:center}
+}
+/* شاشات قصيرة (الهاتف بالعرض) */
+@media(max-height:520px){.slider{height:420px}.story-visual{position:relative;top:0;height:260px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .slide img{transform:none}
+ .story-visual img{transform:none}
+}
+</style>
+</head>
+<body>
+<h1 class="sr">LIPIRO Haute Parfumerie</h1>
+<header>
+  <a class="brand" href="#"><img src="logo.jpg" alt="LIPIRO"><div><b>LIPIRO</b><small>HAUTE PARFUMERIE</small></div></a>
+  <div class="actions">
+    <div class="cur"><button id="curMAD" onclick="setCurrency('MAD')">MAD</button><button id="curEUR" onclick="setCurrency('EUR')">EUR</button></div>
+    <button class="icon-btn" onclick="openCart()" aria-label="Panier">🛒<span id="cartCount">0</span></button>
+    <button class="icon-btn" onclick="openOverlay('drawer')" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="slider" id="slider">
+  <div class="slide active"><picture><source media="(max-width:760px)" srcset="slide1-mobile.jpg"><img src="slide1.jpg" alt="LIPIRO 1"></picture></div>
+  <div class="slide"><picture><source media="(max-width:760px)" srcset="slide2-mobile.jpg"><img src="slide2.jpg" alt="LIPIRO 2"></picture></div>
+  <button class="arrow" style="inset-inline-start:10px" onclick="moveSlide(-1)" aria-label="Previous">‹</button>
+  <button class="arrow" style="inset-inline-end:10px" onclick="moveSlide(1)" aria-label="Next">›</button>
+  <div class="dots"><button class="active" onclick="showSlide(0);autoplay()" aria-label="Slide 1"></button><button onclick="showSlide(1);autoplay()" aria-label="Slide 2"></button></div>
+  <div class="hero"><p data-t="quote"></p><a href="#products" class="buy" data-t="buy"></a></div>
+</div>
+
+<section class="section" id="products"><h2 data-t="best"></h2><p class="ship" data-t="ship"></p><div class="grid" id="grid"></div></section>
+
+<section class="story" id="story" data-stage="0" aria-labelledby="storyTitle">
+  <h2 id="storyTitle"></h2>
+  <div class="story-tabs" id="storyTabs" role="group" aria-labelledby="storyTitle"></div>
+  <div class="story-body">
+    <div class="story-visual"><img id="storyImg" alt="" loading="lazy"></div>
+    <div id="storyChapters"></div>
+  </div>
+  <div class="story-cta"><button type="button" class="btn-primary" id="storyBuy"></button></div>
+</section>
+
+<div class="perks">
+  <div><strong data-t="p1"></strong><span data-t="p1d"></span></div>
+  <div><strong data-t="p2"></strong><span data-t="p2d"></span></div>
+  <div><strong data-t="p3"></strong><span data-t="p3d"></span></div>
+</div>
+
+<footer id="about">
+  
+  <details id="delivery"><summary data-t="dTitle"></summary><ul><li data-t="d1"></li><li data-t="d2"></li><li data-t="d3"></li><li data-t="d4"></li></ul></details>
+  <details><summary data-t="rTitle"></summary><ul><li data-t="r2"></li></ul></details>
+  <div class="socials">
+    <a data-social="facebook" target="_blank" rel="noopener">Facebook</a>
+    <a data-social="instagram" target="_blank" rel="noopener">Instagram</a>
+    <a data-social="tiktok" target="_blank" rel="noopener">TikTok</a>
+    <a class="waLink" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <div>© <span id="year"></span> LIPIRO — Haute Parfumerie</div>
+</footer>
+<a class="wa waLink" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.3c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.2-3.4-.7-2.9-1.2-4.8-4.1-5-4.3-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.3.8-.3h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1 .3.2.5.3.6.4.1.2.1.9-.1 1.6z"/></svg></a>
+<div id="toast" role="status"></div>
+
+<div class="overlay" id="drawer"><div class="modal">
+  <div class="head"><strong data-t="menu"></strong><button class="icon-btn" onclick="closeOverlays()">✕</button></div>
+  <button class="btn" onclick="toggleLang()">🌐 العربية / Français</button>
+  <a class="btn" href="#about" onclick="closeOverlays()" data-t="about"></a>
+  <a class="btn" href="#products" onclick="closeOverlays()" data-t="best"></a>
+  <button class="btn" onclick="openCart()" data-t="cart"></button>
+</div></div>
+
+<div class="overlay" id="productModal"><div class="modal" role="dialog" aria-modal="true">
+  <div class="head"><h3 id="pmTitle"></h3><button class="icon-btn" onclick="closeOverlays()">✕</button></div>
+  <div class="media"><div class="stage"><img id="pmImg" alt=""><button type="button" class="arrow" id="gPrev" style="inset-inline-start:8px" onclick="showImage(shot-1)" aria-label="Previous">‹</button><button type="button" class="arrow" id="gNext" style="inset-inline-end:8px" onclick="showImage(shot+1)" aria-label="Next">›</button></div>
+  <div class="thumbs" id="thumbs"></div>
+  <div id="pmCount"></div></div>
+  <div class="details">
+  <p id="pmDesc"></p>
+  <dl class="specs" id="pmSpecs"></dl>
+  <div class="row"><span data-t="qty"></span><div class="qty"><button class="btn" onclick="changeQty(-1)">−</button><b id="pmQty">1</b><button class="btn" onclick="changeQty(1)">+</button></div></div>
+  <div class="row"><strong class="price" id="pmPrice" dir="ltr"></strong><button class="btn-primary" id="pmAdd" data-t="add"></button></div>
+  <p class="trust" data-t="trust"></p></div>
+</div></div>
+
+<div class="overlay" id="cartModal"><div class="modal" role="dialog" aria-modal="true">
+  <div class="head"><h3 data-t="cart"></h3><button class="icon-btn" onclick="closeOverlays()">✕</button></div>
+  <div id="cartItems"></div>
+  <form onsubmit="submitOrder(event)">
+    <input id="custName" required data-ph="name" autocomplete="name">
+    <input id="custPhone" type="tel" required data-ph="phone" autocomplete="tel" pattern="[+0-9 ]{10,17}">
+    <select id="custZone" required onchange="renderCart()"><option value="" data-t="zone"></option><option value="tanger" data-t="tanger"></option><option value="other" data-t="other"></option></select>
+    <input id="custCity" required data-ph="city">
+    <input id="custAddress" required data-ph="address" autocomplete="street-address">
+    <button class="btn-primary" data-t="send"></button>
+  </form>
+  <div class="status" id="status"></div>
+  <button class="btn wide" onclick="clearCart()" data-t="clear"></button>
+</div></div>
+
+<script>
+const WHATSAPP = "212612138440";
+// ضع روابط حساباتك بين علامتي التنصيص. الرابط الفارغ لا يظهر للزبون.
+const SOCIAL = { facebook: "", instagram: "", tiktok: "" };
+const DELIVERY_MAD = 35;   // خارج طنجة
+const FREE_FROM = 3;       // عدد العطور للتوصيل المجاني
+const EUR_RATE = 0.092;
+
+// لإضافة معلومة: املأ الحقل. الحقول الفارغة لا تظهر للزبون.
+// لإضافة صور: images: ["oud-imperial.jpg", "اسم-صورة-ثانية.jpg"]
+const product = data => ({
+  capacityMl: 50, concentration: "", suitableFor: { ar: "", fr: "" },
+  additionalInformation: [], // { labelAr, labelFr, valueAr, valueFr }
+  ...data
+});
+const PRODUCTS = [
+  product({ id:"oud-imperial", nameAr:"عود إمبريال", nameFr:"OUD IMPÉRIAL", priceMad:60, capacityMl:50, images:["oud-imperial.jpg"],
+    descriptionAr:"ثبات طويل وفوحان عميق للمناسبات الكبرى.", descriptionFr:"Longue tenue et sillage profond.",
+    fragranceNotes:{ ar:"عود معتّق • بخور • أخشاب داكنة", fr:"Oud vieilli • Encens • Bois sombres" } }),
+  product({ id:"ambre-royal", nameAr:"عنبر رويال", nameFr:"AMBRE ROYAL", priceMad:60, capacityMl:50, images:["ambre-royal.jpg"],
+    descriptionAr:"دفء عنبري متوازن يجمع بين الفخامة والنعومة.", descriptionFr:"Chaleur ambrée équilibrée et raffinée.",
+    fragranceNotes:{ ar:"عنبر دافئ • فانيليا • توابل ناعمة", fr:"Ambre chaud • Vanille • Épices" } }),
+  product({ id:"musc-de-nuit", nameAr:"مسك الليل", nameFr:"MUSC DE NUIT", priceMad:60, capacityMl:50, images:["musc-de-nuit.jpg"],
+    descriptionAr:"توقيع ليلي غامض وأنيق يرافقك لساعات.", descriptionFr:"Signature nocturne élégante et durable.",
+    fragranceNotes:{ ar:"مسك أبيض • سوسن • لمسة ليلية", fr:"Musc blanc • Iris • Accord nocturne" } }),
+  product({ id:"neroli-datlas", nameAr:"نيرولي الأطلس", nameFr:"NÉROLI D'ATLAS", priceMad:60, capacityMl:50, images:["neroli-datlas.jpg"],
+    descriptionAr:"انتعاش مغربي راقٍ مستوحى من بساتين الأطلس.", descriptionFr:"Fraîcheur raffinée inspirée de l'Atlas.",
+    fragranceNotes:{ ar:"زهر البرتقال • برغموت • أرز خفيف", fr:"Fleur d'oranger • Bergamote • Cèdre" } })
+];
+const chips = p => p.fragranceNotes[lang].split(" • ").map(n => `<span>${n}</span>`).join("");
+const L = (p, key) => p[key + (lang === "ar" ? "Ar" : "Fr")];
+
+const T = {
+ar:{ship:"🚚 التوصيل خلال 24 ساعة: مجاني في طنجة، و35 درهماً خارجها، ومجاني عند شراء 3 عطور",dTitle:"التوصيل",d1:"التوصيل خلال 24 ساعة.",d2:"مجاني داخل طنجة.",d3:"35 درهماً خارج طنجة.",d4:"مجاني لجميع المدن عند شراء 3 عطور أو أكثر.",rTitle:"الاستبدال والإرجاع",r1:"يمكنك التراجع عن الشراء وإرجاع المنتج خلال 7 أيام من استلامه، ومصاريف الإرجاع على الزبون.",r2:"إذا وصلك المنتج مكسوراً أو مخالفاً لطلبك نستبدله على حسابنا.",r3:"راسلنا على واتساب مع رقم هاتف الطلب، ويُستحسن إرفاق صورة.",r4:"يُرجى الاحتفاظ بالقارورة وعلبتها.",zone:"اختر مكان التوصيل",tanger:"داخل طنجة",other:"خارج طنجة",fee:"التوصيل",free:"مجاني",subtotal:"العطور",more1:"أضف",more2:"للحصول على توصيل مجاني (عدد العطور)",choose:"حسب المدينة",quote:"عطر يُخلّد لحظاتك الكبرى",buy:"اشتري الآن ↓",best:"أحسن منتوجات",p1:"ثبات عالٍ",p1d:"تركيزات فاخرة تدوم طويلاً",p2:"توصيل لجميع المدن المغربية",p2d:"خلال 24 ساعة والدفع عند الاستلام",p3:"تغليف ملكي",p3d:"علبة LIPIRO السوداء والذهبية",aboutText:"LIPIRO دار عطور فاخرة. للاستفسار راسلنا على واتساب.",menu:"القائمة",about:"معلومات عنا",cart:"سلة التسوق",qty:"الكمية",add:"أضف للسلة",added:"تمت إضافة المنتج إلى سلتك بنجاح!",suit:"يناسب",more:"اكتشف العطر",trust:"الدفع عند الاستلام • توصيل خلال 24 ساعة • مجاني في طنجة",prev:"السابق",size:"سعة القارورة",type:"التركيز",notes:"المكونات",use:"مناسب لـ",name:"الاسم الكامل",phone:"رقم الهاتف (0612345678)",city:"المدينة",address:"العنوان",send:"تأكيد الطلب عبر واتساب",clear:"إفراغ السلة",empty:"السلة فارغة.",total:"المجموع",sent:"لإتمام الطلب اضغط «إرسال» داخل واتساب.",hello:"السلام عليكم، أريد الاستفسار عن عطور LIPIRO"},
+fr:{ship:"🚚 Livraison en 24 h : gratuite à Tanger, 35 DH ailleurs, gratuite dès 3 parfums",dTitle:"Livraison",d1:"Livraison en 24 heures.",d2:"Gratuite à Tanger.",d3:"35 DH hors de Tanger.",d4:"Gratuite partout dès 3 parfums achetés.",rTitle:"Échange et retour",r1:"Vous pouvez vous rétracter et retourner le produit sous 7 jours après réception, frais de retour à votre charge.",r2:"Produit cassé ou non conforme : nous l'échangeons à nos frais.",r3:"Contactez-nous sur WhatsApp avec le téléphone de la commande, de préférence avec une photo.",r4:"Merci de conserver le flacon et sa boîte.",zone:"Lieu de livraison",tanger:"À Tanger",other:"Hors de Tanger",fee:"Livraison",free:"Gratuite",subtotal:"Parfums",more1:"Ajoutez",more2:"parfum(s) pour la livraison gratuite",choose:"selon la ville",quote:"L'empreinte de vos grands instants",buy:"Acheter maintenant ↓",best:"Nos Meilleurs Parfums",p1:"Longue tenue",p1d:"Des concentrations raffinées qui durent",p2:"Livraison partout au Maroc",p2d:"En 24 h, paiement à la livraison",p3:"Emballage royal",p3d:"Coffret LIPIRO noir et or",aboutText:"LIPIRO, haute parfumerie. Une question ? Écrivez-nous sur WhatsApp.",menu:"Menu",about:"À propos",cart:"Panier",qty:"Quantité",add:"Ajouter au panier",added:"Produit ajouté à votre panier avec succès !",suit:"Pour",more:"Découvrir ce parfum",trust:"Paiement à la livraison • En 24 h • Gratuit à Tanger",prev:"Précédent",size:"Contenance",type:"Concentration",notes:"Notes",use:"Idéal pour",name:"Nom complet",phone:"Téléphone (0612345678)",city:"Ville",address:"Adresse",send:"Commander via WhatsApp",clear:"Vider le panier",empty:"Votre panier est vide.",total:"Total",sent:"Pour valider, appuyez sur « Envoyer » dans WhatsApp.",hello:"Bonjour, j'ai une question sur LIPIRO"}
+};
+
+const $ = id => document.getElementById(id);
+const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const find = id => PRODUCTS.find(p => p.id === id);
+let lang = read("lipiro_lang") === "fr" ? "fr" : "ar";
+let currency = read("lipiro_cur") === "EUR" ? "EUR" : "MAD";
+let cart = [];
+try { JSON.parse(read("lipiro_cart") || "[]").forEach(x => { if (find(x.id)) addItem(x.id, x.qty || 1); }); } catch {}
+let current, qty = 1, toastTimer;
+
+const unit = mad => currency === "MAD" ? mad : Math.round(mad * EUR_RATE);
+const money = n => n + (currency === "MAD" ? " MAD" : " €");
+
+function addItem(id, n) {
+  const item = cart.find(x => x.id === id);
+  if (item) item.qty += n; else cart.push({ id, qty: n });
+}
+function saveCart() {
+  write("lipiro_cart", JSON.stringify(cart));
+  $("cartCount").textContent = cart.reduce((s, x) => s + x.qty, 0);
+}
+function add(id, n) {
+  if (!find(id) || !Number.isInteger(n) || n < 1 || n > 10) return false;
+  addItem(id, n); saveCart();
+  $("toast").textContent = T[lang].added;
+  $("toast").style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").style.display = "none", 3000);
+  return true;
+}
+
+// النوافذ: الضغط في الفراغ أو زر الرجوع أو Escape يغلقها ويبقى الزبون في مكانه
+function hideOverlays() {
+  document.querySelectorAll(".overlay").forEach(o => o.classList.remove("open"));
+  document.body.classList.remove("lock");
+}
+function openOverlay(id) {
+  hideOverlays();
+  $(id).classList.add("open");
+  document.body.classList.add("lock");
+}
+const closeOverlays = hideOverlays;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeOverlays(); });
+let pressed = null;
+document.addEventListener("pointerdown", e => pressed = e.target);
+document.querySelectorAll(".overlay").forEach(o => o.addEventListener("click", e => { if (e.target === o && pressed === o) closeOverlays(); }));
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
+  document.querySelectorAll("[data-ph]").forEach(el => el.placeholder = t[el.dataset.ph]);
+  document.querySelectorAll(".waLink").forEach(a => a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.hello)}`);
+  ["MAD","EUR"].forEach(c => $("cur" + c).classList.toggle("active", c === currency));
+  $("grid").innerHTML = PRODUCTS.map(p => `
+    <article class="card" tabindex="0" onclick="openProduct('${p.id}')" onkeydown="if(event.key==='Enter'&&event.target===this)openProduct('${p.id}')">
+      <div class="shot"><img src="${p.images[0]}" alt="${L(p,"name")}" loading="lazy"><bdi class="ml">${p.capacityMl} ml</bdi></div>
+      <div class="card-body"><h3>${L(p,"name")}</h3><div class="chips">${chips(p)}</div>
+      <bdi class="price">${money(unit(p.priceMad))}</bdi>
+      <button class="btn-primary" onclick="event.stopPropagation();add('${p.id}',1)">${t.add}</button>
+      <span class="more">${t.more}</span></div>
+    </article>`).join("");
+  document.querySelectorAll("[data-social]").forEach(a => {
+    const url = SOCIAL[a.dataset.social];
+    a.hidden = !url;
+    if (url) a.href = url;
+  });
+  saveCart();
+}
+function setCurrency(c) { currency = c; write("lipiro_cur", c); render(); }
+function toggleLang() { lang = lang === "ar" ? "fr" : "ar"; write("lipiro_lang", lang); closeOverlays(); render(); }
+
+let shot = 0;
+function showImage(i) {
+  const n = current.images.length;
+  shot = (i + n) % n;
+  $("pmImg").src = current.images[shot];
+  $("pmCount").textContent = `${shot + 1} / ${n}`;
+  [...$("thumbs").children].forEach((b, k) => b.classList.toggle("active", k === shot));
+}
+function openProduct(id) {
+  const p = current = find(id), t = T[lang];
+  qty = 1;
+  $("pmTitle").textContent = L(p,"name");
+  $("pmDesc").textContent = L(p,"description");
+  $("pmImg").alt = L(p,"name");
+  const many = p.images.length > 1;
+  $("gPrev").hidden = $("gNext").hidden = $("thumbs").hidden = !many;
+  $("thumbs").innerHTML = many ? p.images.map((src, i) => `<button type="button" onclick="showImage(${i})"><img src="${src}" alt="${i + 1}"></button>`).join("") : "";
+  showImage(0);
+  const rows = [
+    [t.size, p.capacityMl ? `<bdi dir="ltr">${p.capacityMl} ml</bdi>` : ""],
+    [t.type, p.concentration],
+    [t.suit, p.suitableFor[lang]],
+    [t.notes, `<span class="chips">${chips(p)}</span>`],
+    ...p.additionalInformation.map(x => [L(x,"label"), L(x,"value")])
+  ];
+  $("pmSpecs").innerHTML = rows.filter(r => r[1]).map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  changeQty(0);
+  openOverlay("productModal");
+  $("productModal").firstElementChild.scrollTop = 0;
+}
+function changeQty(step) {
+  qty = Math.min(10, Math.max(1, qty + step));
+  $("pmQty").textContent = qty;
+  $("pmPrice").textContent = money(unit(current.priceMad) * qty);
+}
+$("pmAdd").onclick = () => {
+  if (!add(current.id, qty)) return;
+  closeOverlays();
+  $("products").scrollIntoView();
+};
+
+function openCart() {
+  renderCart();
+  $("status").textContent = "";
+  openOverlay("cartModal");
+}
+// رسوم التوصيل بالدرهم، و null إذا لم يختر الزبون المكان بعد
+function deliveryFee() {
+  const count = cart.reduce((n, x) => n + x.qty, 0), zone = $("custZone").value;
+  if (count >= FREE_FROM || zone === "tanger") return 0;
+  return zone === "other" ? DELIVERY_MAD : null;
+}
+function renderCart() {
+  const t = T[lang], fee = deliveryFee();
+  const count = cart.reduce((n, x) => n + x.qty, 0);
+  const sum = cart.reduce((s, x) => s + unit(find(x.id).priceMad) * x.qty, 0);
+  const tanger = $("custZone").value === "tanger";
+  $("custCity").hidden = tanger;
+  $("custCity").required = !tanger;
+  const line = (label, value) => `<div class="row"><span>${label}</span><bdi>${value}</bdi></div>`;
+  $("cartItems").innerHTML = cart.length
+    ? cart.map((x, i) => `<div class="row"><span>${L(find(x.id),"name")} × ${x.qty} — ${money(unit(find(x.id).priceMad) * x.qty)}</span><button class="btn" onclick="removeItem(${i})">✕</button></div>`).join("")
+      + line(t.subtotal, money(sum))
+      + line(t.fee, fee === null ? t.choose : fee === 0 ? t.free : money(unit(fee)))
+      + `<strong class="price">${line(t.total, money(sum + unit(fee || 0)) + (fee === null ? " +" : ""))}</strong>`
+      + (count < FREE_FROM && !tanger ? `<p class="status">${t.more1} ${FREE_FROM - count} ${t.more2}</p>` : "")
+    : `<p class="notes">${t.empty}</p>`;
+}
+function removeItem(i) { cart.splice(i, 1); saveCart(); renderCart(); }
+function clearCart() { cart = []; saveCart(); renderCart(); $("status").textContent = ""; }
+
+function submitOrder(e) {
+  e.preventDefault();
+  if (!cart.length) { $("status").textContent = T[lang].empty; return; }
+  const val = id => $(id).value.trim();
+  const lines = cart.map(x => `- ${find(x.id).nameFr} (${find(x.id).capacityMl} ml) × ${x.qty} = ${find(x.id).priceMad * x.qty} MAD`);
+  const sum = cart.reduce((s, x) => s + find(x.id).priceMad * x.qty, 0);
+  const fee = deliveryFee();
+  const city = $("custZone").value === "tanger" ? "طنجة" : val("custCity");
+  const msg = ["طلب جديد - LIPIRO", `الاسم: ${val("custName")}`, `الهاتف: ${val("custPhone")}`, `المدينة: ${city}`, `العنوان: ${val("custAddress")}`, ...lines, `العطور: ${sum} MAD`, `التوصيل: ${fee ? fee + " MAD" : "مجاني"}`, `المجموع: ${sum + fee} MAD`].join("\n");
+  $("status").textContent = T[lang].sent;
+  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+
+let slide = 0, timer;
+function showSlide(i) {
+  const slides = document.querySelectorAll(".slide");
+  slide = (i + slides.length) % slides.length;
+  slides.forEach((s, n) => s.classList.toggle("active", n === slide));
+  document.querySelectorAll(".dots button").forEach((d, n) => d.classList.toggle("active", n === slide));
+}
+function autoplay() {
+  clearInterval(timer);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => showSlide(slide + 1), 5000);
+}
+function moveSlide(step) { showSlide(slide + step); autoplay(); }
+let startX = 0;
+$("slider").addEventListener("touchstart", e => { startX = e.changedTouches[0].clientX; clearInterval(timer); }, { passive: true });
+$("slider").addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - startX;
+  if (Math.abs(dx) > 40) moveSlide(dx < 0 ? 1 : -1); else autoplay();
+}, { passive: true });
+
+$("year").textContent = new Date().getFullYear();
+render();
+autoplay();
+</script>
+<script>
+/* ===== طبقة التجربة: تقرأ من المتجر ولا تغيّر منطق السلة أو الطلب ===== */
+(() => {
+  // ترتيب المكوّنات: [الافتتاحية، القلب، القاعدة] = أرقام المكوّن في fragranceNotes (تبدأ من 0).
+  // راجِعه مع تركيبة كل عطر وصححه عند الحاجة.
+  const PYRAMID = { "oud-imperial":[1,2,0], "ambre-royal":[2,1,0], "musc-de-nuit":[2,1,0], "neroli-datlas":[1,0,2] };
+  const WORDS = {
+    ar:{ title:"رحلة العطر", stages:["الافتتاحية","القلب","القاعدة"] },
+    fr:{ title:"Le voyage olfactif", stages:["Note de tête","Note de cœur","Note de fond"] }
+  };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const story = $("story"), box = $("storyChapters");
+  let picked = PRODUCTS[0].id, queued = false;
+
+  function paint() {
+    const p = find(picked), w = WORDS[lang], notes = p.fragranceNotes[lang].split(" • ");
+    const order = PYRAMID[p.id] || [0,1,2];
+    $("storyTitle").textContent = w.title;
+    $("storyTabs").innerHTML = PRODUCTS.map(x => `<button type="button" data-id="${x.id}" aria-pressed="${x.id === picked}">${L(x,"name")}</button>`).join("");
+    $("storyImg").src = p.images[0];
+    $("storyImg").alt = L(p,"name");
+    box.innerHTML = order.map((n, i) => `<div class="ch"><span>${w.stages[i]}</span><strong>${notes[n] || ""}</strong></div>`).join("");
+    $("storyBuy").textContent = `${T[lang].more}: ${L(p,"name")}`;
+    update();
+  }
+  function update() {
+    queued = false;
+    const r = story.getBoundingClientRect();
+    story.style.setProperty("--p", Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))));
+    const line = innerHeight * (innerWidth <= 760 ? .7 : .5);
+    let best = 0, gap = Infinity;
+    [...box.children].forEach((c, i) => {
+      const b = c.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - line);
+      if (d < gap) { gap = d; best = i; }
+    });
+    [...box.children].forEach((c, i) => c.classList.toggle("on", i === best));
+    story.dataset.stage = best;
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  const motion = () => story.classList.toggle("fx", !calm.matches);
+  calm.addEventListener?.("change", () => { motion(); autoplay(); });
+  addEventListener("scroll", queue, { passive:true });
+  addEventListener("resize", queue);
+  $("storyTabs").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    picked = b.dataset.id; paint();
+    $("storyTabs").querySelector(`[data-id="${picked}"]`).focus({ preventScroll:true });
+  });
+  $("storyBuy").addEventListener("click", () => openProduct(picked));
+  new MutationObserver(() => { paint(); meter(); }).observe(document.documentElement, { attributes:true, attributeFilter:["lang"] });
+
+  // ضوء يتبع المؤشر داخل البطاقة
+  $("grid").addEventListener("pointermove", e => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", e.clientX - r.left + "px");
+    card.style.setProperty("--my", e.clientY - r.top + "px");
+  });
+
+  // تأكيد فوري عند الإضافة: فقط إذا زاد عدد السلة فعلاً
+  const badge = $("cartCount");
+  let count = +badge.textContent, pressedBtn = null;
+  document.addEventListener("click", e => pressedBtn = e.target.closest(".card .btn-primary"), true);
+  new MutationObserver(() => {
+    const now = +badge.textContent;
+    if (now > count) {
+      badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump");
+      const b = pressedBtn;
+      if (b) { b.classList.add("done"); setTimeout(() => b.classList.remove("done"), 1400); }
+    }
+    count = now; pressedBtn = null;
+  }).observe(badge, { childList:true });
+
+  // مؤشر عرض التوصيل المجاني داخل نافذة العطر
+  const bar = document.createElement("div");
+  bar.className = "meter";
+  bar.setAttribute("aria-live", "polite");
+  $("pmAdd").parentElement.after(bar);
+  function meter() {
+    const t = T[lang], total = cart.reduce((n, x) => n + x.qty, 0) + qty, left = Math.max(0, FREE_FROM - total);
+    bar.classList.toggle("full", !left);
+    bar.innerHTML = `<i>${Array.from({ length:FREE_FROM }, (_, i) => `<b class="${i < total ? "on" : ""}"></b>`).join("")}</i>`
+      + (left ? `${t.more1} ${left} ${t.more2}` : `${t.fee}: ${t.free}`);
+  }
+  new MutationObserver(meter).observe($("pmQty"), { childList:true });
+
+  motion(); paint(); meter();
+})();
+</script>
+</body>
+</html>
